@@ -90,7 +90,7 @@ module.exports = function (app, passport) {
     router.post('/', auth(passport), multer({ dest: tempDir, fileSize: config.maxFileSize }).single('uploadFile'), filetype(config.allowedFileTypes), (req, res) => {
         const tmpPath = req.file.path
         const oldName = req.file.name
-        const newName = utils.generateUUID() + path.parse(tmpPath).ext.toLowerCase()
+        const newName = utils.generateUUID() + path.parse(req.file.originalname).ext.toLowerCase()
         const newPath = config.uploadDir + newName
 
         function addToCollection(img) {
