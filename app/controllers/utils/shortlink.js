@@ -10,7 +10,7 @@ const _ = require('underscore'),
 let checker = { check: (args) => Promise.resolve([false]) }  // noop link checker
 if (config.checkLinks) {
     checker = new LinkCheckerService()
-    checker.initialize()  // not waiting for promise here
+    checker.initialize().catch(e => logger.default(`Failed to initialize link checker: ${e.message}`))  // not waiting for promise here
 }
 
 function addShortlink(url, user) {

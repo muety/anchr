@@ -44,7 +44,7 @@ class LinkCheckerService {
         await Promise.all(this.checkers.map(c => c.initialize()))
 
         cron.schedule(config.cron.linkcheckUpdate, () => {
-            this.checkers.forEach(c => c.updateData())
+            this.checkers.forEach(c => c.updateData().catch(e => logger.default(`Failed to update link checker data: ${e.message}`)))
         })
     }
 
