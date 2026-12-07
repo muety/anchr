@@ -41,7 +41,6 @@ class LinkCheckerService {
         if (this.initialized) return
         this.initialized = true
 
-        // Schedule updates first, so a checker whose initial download failed gets retried on the next run
         cron.schedule(config.cron.linkcheckUpdate, () => {
             this.checkers.forEach(c => c.updateData().catch(e => logger.default(`Failed to update link checker data: ${e.message}`)))
         })
