@@ -41,11 +41,14 @@ class LinkCheckerService {
         if (this.initialized) return
         this.initialized = true
 
-        await Promise.all(this.checkers.map(c => c.initialize()))
-
         cron.schedule(config.cron.linkcheckUpdate, () => {
-            this.checkers.forEach(c => c.updateData())
+            this.checkers.forEach(c => c.updateData().catch(e => logger.default(`Failed to update link checker data: ${e.message}`)))
         })
+
+        const results = await Promise.allSettled(this.checkers.map(c => c.initialize()))
+        results
+            .filter(r => r.status === 'rejected')
+            .forEach(r => logger.default(`Failed to initialize link checker: ${r.reason && r.reason.message}`))
     }
 
     // returns true (malicious) or false (safe) for each url
