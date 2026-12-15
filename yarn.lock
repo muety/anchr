@@ -509,7 +509,7 @@ __metadata:
     grunt-svgmin: "npm:6.0.1"
     grunt-useminify: "npm:3.1.2"
     grunt-wiredep: "npm:3.0.1"
-    helmet: "npm:^8.3.0"
+    helmet: "npm:^8.3.1"
     htmlparser2: "npm:^12.0.0"
     jit-grunt: "npm:0.10.0"
     jshint-stylish: "npm:2.2.1"
@@ -518,11 +518,11 @@ __metadata:
     memory-cache: "npm:^0.2.0"
     method-override: "npm:^3.0.0"
     mime-types: "npm:^3.0.2"
-    mongoose: "npm:^8.24.10"
+    mongoose: "npm:^8.24.15"
     morgan: "npm:^1.12.1"
     multer: "npm:^2.5.0"
     node-cron: "npm:^4.6.0"
-    nodemailer: "npm:^9.1.1"
+    nodemailer: "npm:^10.6.7"
     passport: "npm:^0.7.0"
     passport-facebook: "npm:^3.0.0"
     passport-google-oauth: "npm:^2.0.0"
@@ -3435,10 +3435,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"helmet@npm:^8.3.0":
-  version: 8.3.0
-  resolution: "helmet@npm:8.3.0"
-  checksum: 10/077db98df8f8ea749aeab0f56eabe1f37d0ca2ae475c095bc30adf850fe714ea67469dc94b6a6e1b786cde25a40452784e20b728e59c63baa2b18ba12518a6fe
+"helmet@npm:^8.3.1":
+  version: 8.3.1
+  resolution: "helmet@npm:8.3.1"
+  checksum: 10/9157c152a98c1460fb631eea38cb5f4111f5a11299b52b32d979435652bfe359e8c1979d683c8ad623f8ab7a83415874aa0dda162febc5e9211c29b36510c2e6
   languageName: node
   linkType: hard
 
@@ -4904,9 +4904,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongoose@npm:^8.24.10":
-  version: 8.24.10
-  resolution: "mongoose@npm:8.24.10"
+"mongoose@npm:^8.24.15":
+  version: 8.24.15
+  resolution: "mongoose@npm:8.24.15"
   dependencies:
     bson: "npm:^6.10.4"
     kareem: "npm:2.6.3"
@@ -4915,7 +4915,7 @@ __metadata:
     mquery: "npm:5.0.1"
     ms: "npm:2.1.3"
     sift: "npm:17.1.3"
-  checksum: 10/2b8386ad06d02a5a9e20dca448f0b8f665500815ad301a7fcc3175e16f06b39c76f2f0eeaac16824a2c2bd9972480ddd02c86739ac3a2e2ca09dde1ac9958e04
+  checksum: 10/08705372f54567c857d4ab794b623de70b0cde0b72d384d41771e984fad6b9a70f3a93410f3126e1cd7765308a7c6846ce3b6a2316eca3bd0c8ddb9013d748e1
   languageName: node
   linkType: hard
 
@@ -5129,10 +5129,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nodemailer@npm:^9.1.1":
-  version: 9.1.1
-  resolution: "nodemailer@npm:9.1.1"
-  checksum: 10/d84fd16456a8b1e1f979e65f78f3963819ed0500aaf51544d5da04634ceb0364e5ad7c784793bf7dd7b0028d4bee1d48e5b316394c5c538dbda99f4fc5aa7502
+"nodemailer@npm:^10.6.7":
+  version: 10.6.7
+  resolution: "nodemailer@npm:10.6.7"
+  checksum: 10/87615a606128e619c9909e11446966895d10b3cb76a7aa40a997f4454ae4199196c1dd8c5704c1dc3aff1e2dfc7be30977313bb8d68be252cd41900f7f15c6aa
   languageName: node
   linkType: hard
 
