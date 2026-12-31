@@ -68,12 +68,17 @@ class PageMetaService {
             const htmlNode = dom.filter((n) => {
                 return n.type === 'tag' && n.name === 'html'
             })[0]
+            if (!htmlNode || !htmlNode.children) return
+
             const headNode = htmlNode.children.filter((n) => {
                 return n.type === 'tag' && n.name === 'head'
             })[0]
+            if (!headNode || !headNode.children) return
+
             const titleNode = headNode.children.filter((n) => {
                 return n.type === 'tag' && n.name === 'title'
             })[0]
+            if (!titleNode || !titleNode.children || !titleNode.children[0] || !titleNode.children[0].data) return
 
             title = titleNode.children[0].data.trim()
             title = title.replace(/&#(\d+);/g, (match, dec) => String.fromCharCode(dec)).replace(/&.+;/g, '')
