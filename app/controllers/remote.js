@@ -3,7 +3,8 @@ const express = require('express'),
     morgan = require('../../config/middlewares/morgan')(),
     logger = require('./../../config/log')(),
     auth = require('./../../config/middlewares/auth'),
-    PageMetaService = require('../services/page_meta')
+    PageMetaService = require('../services/page_meta'),
+    { InvalidTargetUrlError } = require('../utils/url')
 
 const pageMetaService = new PageMetaService()
 
@@ -46,6 +47,9 @@ module.exports = function (app, passport) {
                 return res.send({ title })
             })
             .catch((err) => {
+                if (err instanceof InvalidTargetUrlError) {
+                    return res.makeError(400, err.message)
+                }
                 logger.error(`Failed to resolve title for URL ${url} - ${err}`)
                 return res.makeError(404, 'Not found')
             })

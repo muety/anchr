@@ -1,6 +1,7 @@
 const htmlparser = require('htmlparser2'),
     cache = require('memory-cache'),
-    config = require('../../config/config')
+    config = require('../../config/config'),
+    { validatePublicHttpUrl } = require('../utils/url')
 
 const CACHE_TIMEOUT = 1000 * 60 * 60 * 24
 
@@ -13,6 +14,8 @@ class PageMetaService {
     }
 
     async fetchTitle(url) {
+        const targetUrl = validatePublicHttpUrl(url)
+
         function done(title) {
             cache.put(url, title, CACHE_TIMEOUT)
             return title
@@ -24,7 +27,7 @@ class PageMetaService {
 
         cache.put(url, null, CACHE_TIMEOUT) // prevent redirect loops
 
-        return await fetch(url, {
+        return await fetch(targetUrl, {
             method: 'head',
             headers: { 'Accept': 'text/html' }
         }).then((response) => {
@@ -35,7 +38,7 @@ class PageMetaService {
                 return done(null)
             }
 
-            return fetch(url, {
+            return fetch(targetUrl, {
                 method: 'get',
                 headers: { 'Accept': 'text/html' }
             })
